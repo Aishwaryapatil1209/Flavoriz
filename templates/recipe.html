@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - FLAVORIZ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e4c29f 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo-text .flav {
+            color: #333;
+        }
+
+        .logo-text .oriz {
+            color: #ff8c42;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #ff8c42;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box input {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            width: 300px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #ff8c42;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            background: #ff8c42;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+        }
+
+        /* Left Section */
+        .recipe-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .recipe-header {
+            margin-bottom: 30px;
+        }
+
+        .recipe-category {
+            color: #ff8c42;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .recipe-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .recipe-title .highlight {
+            color: #ff8c42;
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-icon {
+            width: 24px;
+            height: 24px;
+            background: #ff8c42;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+        }
+
+        .meta-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .meta-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .recipe-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .recipe-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #fff3e6;
+            color: #ff8c42;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid #ff8c42;
+        }
+
+        /* Ingredients Section */
+        .ingredients-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: #ff8c42;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .ingredient-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #ff8c42;
+        }
+
+        .ingredient-name {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .ingredient-quantity {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Cooking Instructions */
+        .instructions-section {
+            margin-bottom: 40px;
+        }
+
+        .instruction-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .instruction-step {
+            counter-increment: step-counter;
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 70px;
+        }
+
+        .instruction-step::before {
+            content: counter(step-counter, decimal-leading-zero);
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: #ff8c42;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .step-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .step-details {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Right Sidebar */
+        .recipe-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Recipe Image */
+        .recipe-image-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .recipe-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ff8c42, #ffa366);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            position: relative;
+        }
+
+        .recipe-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-rating {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* Nutritional Info */
+        .nutrition-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .nutrition-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .nutrition-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .nutrition-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff8c42;
+        }
+
+        .nutrition-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Chef Info Card */
+        .chef-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .chef-avatar {
+            width: 80px;
+            height: 80px;
+            background: #ff8c42;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .chef-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .chef-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .follow-btn {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .follow-btn:hover {
+            background: #e57a35;
+            transform: translateY(-2px);
+        }
+
+        /* Download Button */
+        .download-card {
+            background: #333;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .download-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+        }
+
+        .download-btn:hover {
+            background: #e57a35;
+            transform: translateY(-2px);
+        }
+
+        /* Substitutes Section */
+        .substitutes-section {
+            margin-bottom: 40px;
+        }
+
+        .substitute-item {
+            background: #fff3e6;
+            border: 1px solid #ff8c42;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .substitute-original {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .substitute-options {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+@media (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .recipe-sidebar {
+        order: -1;
+    }
+
+    .ingredients-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1001;
+}
+
+.mobile-menu-btn span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 3px 0;
+    transition: all 0.3s;
+    border-radius: 2px;
+}
+
+.mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+    background: #ff8c42;
+}
+
+.mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+    background: #ff8c42;
+}
+
+/* Mobile Navigation Overlay */
+.mobile-nav-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100%;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.mobile-nav-overlay.active .mobile-nav-content {
+    transform: translateX(0);
+}
+
+.mobile-nav-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+}
+
+.mobile-close-btn {
+    font-size: 20px;
+    color: #666;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.mobile-close-btn:hover {
+    background: #ff8c42;
+    color: white;
+}
+
+.mobile-nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mobile-nav-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.mobile-nav-menu a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 20px;
+    transition: all 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.mobile-nav-menu a:hover {
+    background: #f8f9fa;
+    border-left-color: #ff8c42;
+    color: #ff8c42;
+    padding-left: 24px;
+}
+
+.desktop-nav {
+    display: block;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        position: relative;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        order: 2;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-nav-overlay {
+        display: block;
+    }
+
+    .logo {
+        order: 1;
+        flex: 1;
+    }
+
+    .search-container {
+        order: 3;
+        gap: 10px;
+    }
+
+    .search-box input {
+        width: 150px;
+        padding: 8px 15px;
+        font-size: 14px;
+    }
+
+    .profile-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .logo-text {
+        font-size: 22px;
+    }
+
+    .mobile-nav-content {
+        width: 250px;
+    }
+
+    .main-container {
+        padding: 15px 10px;
+        gap: 20px;
+    }
+
+    .recipe-content {
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    .recipe-title {
+        font-size: 26px;
+        line-height: 1.2;
+    }
+
+    .ingredients-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ingredient-item {
+        padding: 12px 15px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+
+    .recipe-meta {
+        gap: 20px;
+    }
+
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-container {
+        display: none;
+    }
+
+    .mobile-nav-content {
+        width: 100%;
+    }
+
+    .mobile-nav-header {
+        padding: 12px 15px;
+    }
+
+    .mobile-nav-menu a {
+        padding: 12px 15px;
+        font-size: 16px;
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .main-container {
+        padding: 15px 10px;
+    }
+
+    .recipe-content {
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+    .recipe-title {
+        font-size: 24px;
+    }
+}
+        /* Bot button */
+/* Bot Button */
+#chatbot-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 90px;
+    height: 90px;
+    background: #ff8c42;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 1000;
+    flex-direction: column;
+}
+
+/* Need Help text styling */
+#chatbot-btn .help-text {
+    position: absolute;
+    top: -35px; /* bot ke upar */
+    font-size: 16px;
+    font-weight: bold;
+    background: #fff;
+    color: #ff8c42;
+    padding: 5px 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    white-space: nowrap;
+}
+
+
+
+/* Remove typing dots completely */
+.typing-dots { display: none; }
+
+/* "Need help?" text above bot */
+#help-label {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    background: #ff8c42;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Chat message spacing */
+/* Chat message spacing */
+.chat-body .bot-msg, 
+.chat-body .user-msg {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    line-height: 1.6;
+}
+
+/* Options container spacing */
+.chat-body .options {
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+/* Options button styling */
+.chat-body .options button {
+    margin: 6px 10px 6px 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 14px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* When button is selected */
+.chat-body .options button.selected {
+    background: #ff8c42;
+    color: white;
+    font-weight: bold;
+}
+
+
+
+
+#chatbot-window {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 320px;
+    height: 400px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.chat-header {
+    background: #ff8c42;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 15px;
+    font-size: 14px;
+    color: #333;
+    overflow-y: auto;
+    background: #fdfdfd;
+}
+
+.bot-msg {
+    background: #ffe3cc;
+    padding: 10px 15px;
+    border-radius: 15px 15px 15px 0;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.user-msg {
+    background: #ff8c42;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 15px 15px 0 15px;
+    margin-bottom: 10px;
+    display: inline-block;
+    align-self: flex-end;
+}
+
+.chat-body .options button {
+    margin: 5px 5px 0 0;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chat-body .options button:hover {
+    background: #ff8c42;
+    color: white;
+}
+
+.chat-footer {
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+    background: #fafafa;
+    color: #888;
+}
+
+
+.chat-header {
+    background: #ff8c42;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.chat-body {
+    padding: 15px;
+    font-size: 14px;
+    color: #333;
+}
+
+.chat-body button {
+    margin: 5px 5px 0 0;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chat-body button:hover {
+    background: #ff8c42;
+    color: white;
+}
+
+.chat-footer {
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+    background: #fafafa;
+    color: #888;
+}
+.modal {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); z-index:2000;
+}
+.modal-content {
+  background:#fff; width:400px; margin:10% auto; padding:20px;
+  border-radius:12px; text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+#assistantOutput { margin:20px 0; font-size:18px; min-height:60px; }
+#assistantButtons button {
+  background:#ff8c42; color:white; border:none; padding:10px 20px;
+  border-radius:6px; margin:5px; cursor:pointer;
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+    <div class="logo">
+        <div class="logo-text">
+            <span class="flav">FLAV</span><span class="oriz">ORIZ</span>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Button -->
+    <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+        <ul class="nav-menu">
+            <li><a href="/">HOME</a></li>
+
+            <li><a href="/contact">CONTACT</a></li>
+
+        </ul>
+    </nav>
+    
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="logo-text">
+                    <span class="flav">FLAV</span><span class="oriz">ORIZ</span>
+                </div>
+                <div class="mobile-close-btn" onclick="toggleMobileMenu()">✕</div>
+            </div>
+            <ul class="mobile-nav-menu">
+                <li><a href="/" onclick="toggleMobileMenu()">🏠 HOME</a></li>
+            
+                <li><a href="/contact" class="mobile-add-recipe-btn" onclick="toggleMobileMenu()">📞 CONTACT</a></li>
+
+            </ul>
+        </div>
+    </div>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" placeholder="Search recipes...">
+        </div>
+        <div class="profile-icon">A</div>
+    </div>
+</header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Left Content -->
+        <div class="recipe-content">
+            <!-- Recipe Header -->
+            <div class="recipe-header">
+                <div class="recipe-category">Let's Cook</div>
+                <h1 class="recipe-title">
+                    {% if name.lower() == 'maggi' %}
+                        Ground <span class="highlight">Beef</span><br>
+                        {{ name|title }} Noodles
+                    {% elif name.lower() == 'tea' %}
+                        Perfect <span class="highlight">Indian</span><br>
+                        {{ name|title }} Recipe  
+                    {% elif name.lower() == 'omelette' %}
+                        Classic <span class="highlight">Indian</span><br>
+                        {{ name|title }} Style
+                    {% else %}
+                        Delicious <span class="highlight">{{ name|title }}</span><br>
+                        Recipe
+                    {% endif %}
+                </h1>
+                
+                <!-- Recipe Meta Info -->
+                <div class="recipe-meta">
+                    <div class="meta-item">
+                        <div class="meta-icon">🍽️</div>
+                        <div class="meta-text">
+                            <div class="meta-value">{{ recipe.ingredients|length }} Ingredients</div>
+                            <div>{{ recipe.filters|join(', ')|title if recipe.filters else 'Mixed' }}</div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon">⏱️</div>
+                        <div class="meta-text">
+                            <div class="meta-value">
+    {{ (recipe.process | map(attribute='time') | map('int') | sum / 60) | round | int }} Minutes
+</div>
+
+                            <div>Total Time</div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon">👨‍🍳</div>
+                        <div class="meta-text">
+                            <div class="meta-value">
+                                {% if recipe.process | selectattr('flame', 'equalto', 'high') | list %}
+                                    Advanced Level
+                                {% else %}
+                                    Beginner Level
+                                {% endif %}
+                            </div>
+                            <div>Difficulty</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Description -->
+                <p class="recipe-description">
+                    {% if name.lower() == 'tea' %}
+                        Savor the bold and comforting flavors of our Perfect Indian Tea! This impeccably seasoned blend, nestled in warm milk and spices, creates a symphony of tastes complemented by vibrant aromatics like fresh tea leaves, creamy milk, and sweet sugar. This recipe promises a fiesta of warmth and comfort, making it a perfect choice for a quick and delicious daily ritual.
+                    {% elif name.lower() == 'maggi' %}
+                        Savor the bold and savory flavors of our Ground Beef Maggi Noodles! The impeccably seasoned instant noodles, nestled in warm spiced water, creates a symphony of tastes complemented by vibrant toppings like aromatic masala. This recipe promises a fiesta of textures and tastes, making it a perfect choice for a quick and delicious weeknight meal.
+                    {% elif name.lower() == 'omelette' %}
+                        Savor the bold and rich flavors of our Classic Indian Omelette! The perfectly beaten eggs, cooked in aromatic oil, creates a symphony of tastes complemented by the simplicity of traditional cooking methods. This recipe promises a protein-rich breakfast experience, making it a perfect choice for a nutritious and delicious morning meal.
+                    {% else %}
+                        Discover the amazing flavors of this delicious {{ name }} recipe, prepared with {{ recipe.ingredients|length }} carefully selected ingredients and cooked using {{ recipe.appliance }}.
+                    {% endif %}
+                </p>
+
+                <!-- Recipe Tags -->
+                <div class="recipe-tags">
+                    {% if recipe.filters is mapping %}
+    {% for key, value in recipe.filters.items() %}
+        <span class="tag">{{ key|title }}</span>
+    {% endfor %}
+{% elif recipe.filters is iterable %}
+    {% for item in recipe.filters %}
+        <span class="tag">{{ item|title }}</span>
+    {% endfor %}
+{% else %}
+    <span class="tag">No Filters</span>
+{% endif %}
+
+                    <span class="tag">{{ recipe.appliance|title }}</span>
+                </div>
+            </div>
+
+            <!-- Ingredients Section -->
+            <div class="ingredients-section">
+                <h2 class="section-title">
+                    <div class="section-icon">🥘</div>
+                    Ingredients
+                </h2>
+                <div class="ingredients-grid">
+                    {% for ingredient in recipe.ingredients %}
+                    <div class="ingredient-item">
+                        <div class="ingredient-name">{{ ingredient.name }}</div>
+                        <div class="ingredient-quantity">{{ ingredient.quantity }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            
+
+            <!-- Cooking Instructions -->
+            <div class="instructions-section">
+                <h2 class="section-title">
+                    <div class="section-icon">📋</div>
+                    Cooking Instructions
+                </h2>
+                <ol class="instruction-steps">
+                    {% for step in recipe.process %}
+                    <li class="instruction-step">
+                        <div class="step-text">{{ step.step|title }}</div>
+                        <div class="step-details">
+                            <span>⏱️ {{ step.time }} seconds</span>
+                            <span>🔥 {{ step.flame|title }} flame</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </div>
+            <!-- Cooking Assistant Button -->
+<div style="margin:20px 0;">
+  <button onclick="openCookingAssistant()" 
+          style="background:#ff8c42;color:white;padding:12px 20px;border:none;border-radius:8px;font-size:16px;cursor:pointer;">
+    ▶️ Start Cooking Assistant
+  </button>
+</div>
+
+<!-- Cooking Assistant Modal -->
+<div id="cookingModal" class="modal">
+  <div class="modal-content">
+    <h2>Cooking Assistant</h2>
+    <div id="assistantOutput">Let's start cooking! Ready?</div>
+    <div id="assistantButtons">
+      <button onclick="startCooking()">OK</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="recipe-sidebar">
+            <!-- Recipe Image -->
+            <div class="recipe-image-card">
+                <div class="recipe-image">
+                    {% set recipe_emoji = '☕' if name.lower() == 'tea' else '🍜' if name.lower() == 'maggi' else '🍳' if name.lower() == 'omelette' else '🍽️' %}
+                    <img src="/static/images/{{ name.lower().replace(' ', '_') }}.jpg" 
+                         alt="{{ name }}" class="recipe-img"
+                         onerror="this.onerror=null;this.style.display='none';this.parentElement.innerHTML='<div style=&quot;font-size:80px;color:white;&quot;>{{ recipe_emoji }}</div>';">
+                    <div class="recipe-rating">⭐ {{ range(150, 400) | random }}+</div>
+                </div>
+            </div>
+
+
+<!-- Recipe Video -->
+{% if recipe.video %}
+<div class="recipe-image-card">
+    <video controls width="100%" style="border-radius:20px;">
+        <source src="/static/videos/{{ recipe.video }}" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+{% endif %}
+
+
+            <!-- Nutritional Info -->
+            <div class="nutrition-card">
+                <h3 class="nutrition-title">Nutritional Info</h3>
+                <div class="nutrition-grid">
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">{{ range(200, 500) | random }}</div>
+                        <div class="nutrition-label">Calories</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">{{ range(15, 35) | random }}g</div>
+                        <div class="nutrition-label">Protein</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">{{ range(10, 25) | random }}g</div>
+                        <div class="nutrition-label">Fat</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value">{{ range(20, 60) | random }}g</div>
+                        <div class="nutrition-label">Carbohydrates</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chef Info -->
+            <div class="chef-card">
+                <div class="chef-avatar">👨‍🍳</div>
+                <div class="chef-name">Chef Maria Rodriguez</div>
+                <div class="chef-title">Recipe by</div>
+                <button class="follow-btn">Follow Chef</button>
+            </div>
+
+            <!-- Download Recipe -->
+            <div class="download-card">
+                <div class="download-title">Download Recipe PDF</div>
+                <button class="download-btn">
+                    <span>📥</span>
+                    Download Recipe
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Floating Bot -->
+<!-- Bot Button -->
+<div id="chatbot-btn">
+   <span class="bot-icon">🤖</span>
+   <span class="help-text">Need Help?</span>
+</div>
+
+
+<div id="chatbot-window">
+    <div class="chat-header">AICooks Bot 🍳</div>
+    <div class="chat-body" id="chat-body">
+        <div class="bot-msg">👋 Any ingredients missing?</div>
+        <div class="options">
+            <button onclick="chatResponse('yes')">✅ Yes</button>
+            <button onclick="chatResponse('no')">❌ No</button>
+        </div>
+    </div>
+    <div class="chat-footer">Type with AICooks Bot 🤖</div>
+</div>
+
+
+
+    <script>
+        // Add smooth scrolling and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate instruction steps on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all instruction steps
+            document.querySelectorAll('.instruction-step').forEach((step, index) => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateY(30px)';
+                step.style.transition = `all 0.6s ease ${index * 0.1}s`;
+                observer.observe(step);
+            });
+
+            // Follow button interaction
+            document.querySelector('.follow-btn')?.addEventListener('click', function() {
+                this.textContent = this.textContent === 'Follow Chef' ? 'Following' : 'Follow Chef';
+                this.style.background = this.textContent === 'Following' ? '#28a745' : '#ff8c42';
+            });
+
+            // Download button interaction
+            document.querySelector('.download-btn')?.addEventListener('click', function() {
+                alert('Recipe PDF download will start shortly!');
+            });
+        });
+        const chatbotBtn = document.getElementById("chatbot-btn");
+    const chatbotWindow = document.getElementById("chatbot-window");
+
+    chatbotBtn.addEventListener("click", () => {
+        chatbotWindow.style.display = chatbotWindow.style.display === "flex" ? "none" : "flex";
+    });
+
+    // Ingredients & Substitutes data from backend
+    const ingredients = {{ recipe.ingredients|tojson }};
+    const substitutes = {{ recipe.substitutes|tojson }};
+
+    // Yes/No response
+    function chatResponse(answer, btn) {
+    const chatBody = document.getElementById("chat-body");
+
+    if (btn) {
+        btn.classList.add("selected");
+        btn.parentNode.querySelectorAll("button").forEach(b => b.disabled = true);
+    }
+
+    if (answer === "yes") {
+        const msg = document.createElement("div");
+        msg.className = "bot-msg";
+        msg.textContent = "Which ingredients are missing? (Select one or more)";
+        chatBody.appendChild(msg);
+
+        // Ingredient buttons
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        ingredients.forEach(ing => {
+            const ingBtn = document.createElement("button");
+            ingBtn.textContent = ing.name;
+            ingBtn.onclick = () => toggleIngredient(ingBtn);
+            optionsDiv.appendChild(ingBtn);
+        });
+
+        // Submit button
+        const submitBtn = document.createElement("button");
+        submitBtn.textContent = "✅ Done";
+        submitBtn.style.background = "#28a745";
+        submitBtn.style.color = "white";
+        submitBtn.style.fontWeight = "bold";
+        submitBtn.onclick = () => showSelectedSubs(optionsDiv);
+        optionsDiv.appendChild(submitBtn);
+
+        chatBody.appendChild(optionsDiv);
+
+    } else {
+        const msg = document.createElement("div");
+        msg.className = "bot-msg";
+        msg.textContent = "✅ Ok, happy cooking!";
+        chatBody.appendChild(msg);
+    }
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// Toggle multi-select ingredient
+function toggleIngredient(btn) {
+    btn.classList.toggle("selected");
+}
+
+// Show substitutes for all selected ingredients
+function showSelectedSubs(optionsDiv) {
+    const chatBody = document.getElementById("chat-body");
+    const selected = Array.from(optionsDiv.querySelectorAll(".selected"))
+        .map(b => b.textContent)
+        .filter(name => name !== "✅ Done");
+
+    if (selected.length === 0) {
+        const msg = document.createElement("div");
+        msg.className = "bot-msg";
+        msg.textContent = "❌ You didn’t select any ingredients.";
+        chatBody.appendChild(msg);
+    } else {
+        selected.forEach(ingredient => {
+            const msg = document.createElement("div");
+            msg.className = "bot-msg";
+            msg.innerHTML = `🔄 Alternatives for <b>${ingredient}</b>: ${substitutes[ingredient] ? substitutes[ingredient].join(", ") : "None"}`;
+            chatBody.appendChild(msg);
+        });
+    }
+
+    // Prevent re-click after submit
+    optionsDiv.querySelectorAll("button").forEach(b => b.disabled = true);
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+let steps = {{ recipe.process|tojson }};  
+let currentStep = 0;
+let timerInterval;
+
+function openCookingAssistant() {
+    document.getElementById("cookingModal").style.display = "block";
+    document.getElementById("assistantOutput").innerText = "Let's start cooking! Ready?";
+    document.getElementById("assistantButtons").innerHTML =
+        `<button onclick="startCooking()">OK</button>`;
+}
+
+function startCooking() {
+    if (currentStep >= steps.length) {
+        document.getElementById("assistantOutput").innerText = "🎉 Recipe complete! Enjoy your meal!";
+        document.getElementById("assistantButtons").innerHTML =
+            `<button onclick="closeCooking()">Close</button>`;
+        return;
+    }
+
+    let step = steps[currentStep];
+    let text = `Step ${currentStep+1}: ${step.step}. Time: ${step.time} seconds. Flame: ${step.flame}.`;
+
+    // Voice call to backend
+    fetch('/speak-step', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ text })
+    });
+
+    document.getElementById("assistantOutput").innerText = text;
+    document.getElementById("assistantButtons").innerHTML =
+        `<button onclick="askTimer(${step.time})">⏱️ Start Timer?</button>
+         <button onclick="skipTimer()">➡️ Skip Timer</button>`;
+}
+
+function askTimer(seconds) {
+    document.getElementById("assistantOutput").innerText = `Start timer for ${seconds} sec?`;
+    document.getElementById("assistantButtons").innerHTML =
+        `<button onclick="startTimer(${seconds})">Yes</button>
+         <button onclick="skipTimer()">No</button>`;
+}
+
+function startTimer(seconds) {
+    let countdown = seconds;
+    document.getElementById("assistantOutput").innerText = `⏳ ${countdown} sec remaining...`;
+
+    timerInterval = setInterval(() => {
+        countdown--;
+        if (countdown > 0) {
+            document.getElementById("assistantOutput").innerText = `⏳ ${countdown} sec remaining...`;
+        } else {
+            clearInterval(timerInterval);
+            document.getElementById("assistantOutput").innerText = "✅ Time's up!";
+            new Audio("{{ url_for('static', filename='ding.mp3') }}").play();
+            document.getElementById("assistantButtons").innerHTML =
+                `<button onclick="nextStep()">Next Step</button>`;
+        }
+    }, 1000);
+}
+
+function skipTimer() {
+    document.getElementById("assistantOutput").innerText = "Skipping timer...";
+    document.getElementById("assistantButtons").innerHTML =
+        `<button onclick="nextStep()">Next Step</button>`;
+}
+
+function nextStep() {
+    currentStep++;
+    startCooking();
+}
+
+function closeCooking() {
+    document.getElementById("cookingModal").style.display = "none";
+    currentStep = 0;
+}
+
+
+function toggleMobileMenu() {
+    const overlay = document.getElementById('mobileNavOverlay');
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const body = document.body;
+    
+    if (overlay.classList.contains('active')) {
+        overlay.classList.remove('active');
+        menuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+    } else {
+        overlay.classList.add('active');
+        menuBtn.classList.add('active');
+        body.classList.add('menu-open');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const overlay = document.getElementById('mobileNavOverlay');
+    
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            toggleMobileMenu();
+        }
+    });
+    
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            const overlay = document.getElementById('mobileNavOverlay');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const body = document.body;
+            
+            overlay.classList.remove('active');
+            menuBtn.classList.remove('active');
+            body.classList.remove('menu-open');
+        }
+    });
+});
+
+    </script>
+</body>
+</html>

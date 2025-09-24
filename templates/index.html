@@ -1,0 +1,1228 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLAVORIZ - Culinary Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e4c29f 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo-text .flav {
+            color: #333;
+        }
+
+        .logo-text .oriz {
+            color: #ff8c42;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            color: #ff8c42;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            width: 300px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #ff8c42;
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            background: #ff8c42;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+            background: #ff8c42;
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+            background: #ff8c42;
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .mobile-nav-overlay.active .mobile-nav-content {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9fa;
+        }
+
+        .mobile-close-btn {
+            font-size: 24px;
+            color: #666;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .mobile-close-btn:hover {
+            background: #ff8c42;
+            color: white;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .mobile-nav-menu li {
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-nav-menu a {
+            display: block;
+            padding: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav-menu a:hover {
+            background: #f8f9fa;
+            border-left-color: #ff8c42;
+            color: #ff8c42;
+            padding-left: 24px;
+        }
+
+        .mobile-add-recipe-btn {
+            background: linear-gradient(135deg, #ff8c42, #e57a35) !important;
+            color: white !important;
+            margin: 20px;
+            border-radius: 25px !important;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+
+        .mobile-add-recipe-btn:hover {
+            background: linear-gradient(135deg, #e57a35, #d16a2a) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+        }
+
+        /* Hide desktop nav on mobile */
+        .desktop-nav {
+            display: block;
+        }
+
+        /* Main Content */
+        .main-container {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-section {
+            margin-bottom: 50px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .hero-title .explore {
+            color: #333;
+        }
+
+        .hero-title .culinary {
+            color: #ff8c42;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: #666;
+        }
+
+        /* Recipe Categories */
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .category-btn.active {
+            background: #333;
+            color: white;
+        }
+
+        .category-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* What to Cook Section */
+        .cook-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .section-title .cook {
+            color: #ff8c42;
+        }
+
+        /* Recipe Grid */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .recipe-image {
+            height: 220px;
+            background: linear-gradient(135deg, #ff8c42, #ffa366);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            overflow: hidden;
+        }
+        .recipe-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .recipe-stats {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .recipe-content {
+            padding: 25px;
+        }
+
+        .recipe-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .recipe-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .recipe-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recipe-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .view-recipe-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .view-recipe-btn:hover {
+            background: #ff8c42;
+            transform: scale(1.05);
+        }
+
+        .loading {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            padding: 40px;
+            grid-column: 1 / -1;
+        }
+
+        /* Recipe Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #ff8c42;
+        }
+
+        .modal h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .modal-section {
+            margin-bottom: 25px;
+        }
+
+        .modal-section h3 {
+            color: #ff8c42;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .ingredient-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .ingredient-list li {
+            background: #f8f8f8;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            border-left: 4px solid #ff8c42;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            background: #f8f8f8;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #ff8c42;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .step-details {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .recipe-emoji {
+            font-size: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 60px;
+        }
+
+        .newsletter h3 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .newsletter h3 .flav {
+            color: #333;
+        }
+
+        .newsletter h3 .oriz {
+            color: #ff8c42;
+        }
+
+        .newsletter p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-input {
+            padding: 15px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            width: 300px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .newsletter-btn {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            background: #e57a35;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 50px 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #ff8c42;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ff8c42;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            text-align: center;
+            color: #ccc;
+        }
+        .add-recipe-btn {
+    background: #ff8c42;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.add-recipe-btn:hover {
+    background: #e57a35;
+    transform: translateY(-2px);
+}
+
+/* Add smooth body scroll lock when menu is open */
+body.menu-open {
+    overflow: hidden;
+}
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 20px;
+                position: relative;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                order: 3;
+            }
+
+            .desktop-nav {
+                display: none;
+            }
+
+            .mobile-nav-overlay {
+                display: block;
+            }
+
+            .search-container {
+                order: 2;
+                gap: 10px;
+            }
+
+            .search-box input {
+                width: 200px;
+                
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .profile-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+                 display: none; 
+            }
+
+            .logo {
+                order: 1;
+                flex: 1;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .main-container {
+                padding: 20px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 20px;
+            }
+
+            .recipe-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .newsletter-input {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 10px 15px;
+            }
+
+            .search-container {
+                display: flex; /* Hide search on very small screens */
+            }
+
+            .mobile-nav-content {
+                width: 100%;
+            }
+
+            .logo-text {
+                font-size: 20px;
+            }
+            .search-box input {
+        width: 120px;  /* Add this new line */
+        padding: 6px 12px;  /* Add this new line */
+        font-size: 13px;  /* Add this new line */
+    }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <!-- Header -->
+<header class="header">
+    <div class="logo">
+        <div class="logo-text">
+            <span class="flav">FLAV</span><span class="oriz">ORIZ</span>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Button -->
+    <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+        <ul class="nav-menu">
+            <li><a href="/contact">CONTACT</a></li>
+            <li><a href="/add-recipe" target="_blank" class="add-recipe-btn">➕ Add Recipe</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="logo-text">
+                    <span class="flav">FLAV</span><span class="oriz">ORIZ</span>
+                </div>
+                <div class="mobile-close-btn" onclick="toggleMobileMenu()">✕</div>
+            </div>
+            <ul class="mobile-nav-menu">
+                <li><a href="/contact" onclick="toggleMobileMenu()">📞 CONTACT</a></li>
+                <li><a href="/add-recipe" target="_blank" class="mobile-add-recipe-btn" onclick="toggleMobileMenu()">➕ Add Recipe</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" placeholder="Search recipes..." id="searchInput">
+        </div>
+        <!-- Removed profile icon "A" -->
+    </div>
+</header>
+
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">
+                <span class="explore">Explore</span><br>
+                <span class="culinary">Culinary</span> Insights
+            </h1>
+        </section>
+
+        <!-- Categories -->
+        <div class="categories">
+    <button class="category-btn active" data-filter="all">🍽️ All</button>
+    <button class="category-btn" data-filter="veg">🥕 Veg</button>
+    <button class="category-btn" data-filter="nonveg">🍗 Non-Veg</button>
+    <button class="category-btn" data-filter="spicy">🌶️ Spicy</button>
+    <button class="category-btn" data-filter="sweet">🍰 Sweet</button>
+    <button class="category-btn" data-filter="neutral">😋 Neutral</button>
+</div>
+
+
+        <!-- What to Cook Section -->
+        <section class="cook-section">
+            <h2 class="section-title">What to <span class="cook">Cook</span>?</h2>
+            
+            <div class="recipe-grid" id="recipeGrid">
+                <!-- Recipes will be loaded dynamically from Flask API -->
+                <div class="loading">Loading recipes...</div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <h3><span class="flav">FLAV</span><span class="oriz">ORIZ</span></h3>
+            <p>Join Flavoriz now and embark on a culinary journey<br>to explore, create, and savor amazing recipes!</p>
+            <div class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address...">
+                <button class="newsletter-btn">Subscribe</button>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 10px; opacity: 0.7;">
+                <span>🥗 500+ Members</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Stories</a></li>
+                    <li><a href="#">Work with Us</a></li>
+                    <li><a href="#">User Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Membership</a></li>
+                    <li><a href="#">User Policy</a></li>
+                    <li><a href="#">Customer Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">Phone Number</a></li>
+                    <li><a href="#">Email Address</a></li>
+                    <li><a href="#">Social Media</a></li>
+                    <li><a href="#">Company Location</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2025 Flavoriz. | Privacy Policy | Terms and Conditions</p>
+        </div>
+    </footer>
+
+    <script>
+        // Recipe data - will be fetched from Flask API
+        let recipes = {};
+
+        // Recipe emoji mapping
+        const recipeEmojis = {
+            'tea': '☕',
+            'maggi': '🍜',
+            'omelette': '🍳',
+            'default': '🍽️'
+        };
+
+        // Fetch recipes from Flask API
+        async function fetchRecipes() {
+            try {
+                const response = await fetch('/api/recipes');
+                const data = await response.json();
+                recipes = data;
+                renderRecipes();
+            } catch (error) {
+                console.error('Error fetching recipes:', error);
+                document.getElementById('recipeGrid').innerHTML = '<div class="loading">Error loading recipes. Please try again.</div>';
+            }
+        }
+
+        // Get category for recipe based on filters
+       function getRecipeCategory(filters) {
+    const categories = [];
+
+    if (filters.veg) categories.push("veg");
+    if (filters.nonveg) categories.push("nonveg");
+    if (filters.spicy) categories.push("spicy");
+    if (filters.sweet) categories.push("sweet");
+    if (filters.neutral) categories.push("neutral");
+
+    // Agar cuisine diya hai (Indian, Italian etc.)
+    if (filters.cuisine) {
+        categories.push(filters.cuisine.toLowerCase());
+    }
+
+    return categories.join(" ");
+}
+
+
+        // Get description for recipe
+        function getRecipeDescription(name, recipe) {
+            const descriptions = {
+                'tea': 'A warming blend of tea leaves, milk, and aromatic spices. Perfect for any time of day with customizable sweetness and dairy alternatives.',
+                'maggi': 'Quick and delicious instant noodles with aromatic masala. Ready in minutes, perfect for students and busy professionals.',
+                'omelette': 'Fluffy and flavorful Indian-style omelette cooked to perfection. A protein-rich breakfast option with simple ingredients.'
+            };
+            
+            return descriptions[name.toLowerCase()] || `Delicious ${name} prepared with ${recipe.ingredients.length} fresh ingredients using ${recipe.appliance}.`;
+        }
+
+        // Get tags for recipe
+        function getRecipeTags(recipe) {
+            const tags = [];
+            
+            if (recipe.filters.veg) tags.push('Veg');
+            if (recipe.filters.nonveg) tags.push('Non-Veg');
+            if (recipe.filters.spicy) tags.push('Spicy');
+            if (recipe.filters.sweet) tags.push('Sweet');
+            if (recipe.filters.neutral) tags.push('Mild');
+            if (recipe.filters.cuisine) tags.push(recipe.filters.cuisine.charAt(0).toUpperCase() + recipe.filters.cuisine.slice(1));
+            
+            tags.push(recipe.appliance.charAt(0).toUpperCase() + recipe.appliance.slice(1));
+            
+            return tags;
+        }
+
+        // Render recipes
+        function renderRecipes() {
+            const recipeGrid = document.getElementById('recipeGrid');
+            
+            if (Object.keys(recipes).length === 0) {
+                recipeGrid.innerHTML = '<div class="loading">No recipes available.</div>';
+                return;
+            }
+            
+            const recipesHTML = Object.entries(recipes).map(([name, recipe]) => {
+                const emoji = recipeEmojis[name.toLowerCase()] || recipeEmojis.default;
+                const category = getRecipeCategory(recipe.filters);
+                const description = getRecipeDescription(name, recipe);
+                const tags = getRecipeTags(recipe);
+                const rating = Math.floor(Math.random() * 200) + 100; // Random rating for demo
+                
+                return `
+    <div class="recipe-card" data-category="${category}">
+       <a href="/recipe/${name}">
+    <div class="recipe-image">
+        <img src="/static/images/${name.toLowerCase().replace(/\s+/g, '_')}.jpg" 
+          alt="${name}" class="recipe-img"
+          onerror="this.onerror=null;this.src='/static/images/default.jpg';">
+        <div class="recipe-stats">⭐ ${rating}+</div>
+    </div>
+</a>
+
+
+
+                        <div class="recipe-content">
+                            <h3 class="recipe-title">${name.charAt(0).toUpperCase() + name.slice(1)}</h3>
+                            <p class="recipe-description">${description}</p>
+                            <div class="recipe-footer">
+                                <div class="recipe-tags">
+                                    ${tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            recipeGrid.innerHTML = recipesHTML;
+            
+            // Re-initialize animations for new cards
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.recipe-card');
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 100);
+        }
+
+        // View recipe function
+        function viewRecipe(recipeName) {
+            const recipe = recipes[recipeName];
+            
+            if (!recipe) {
+                alert('Recipe not found!');
+                return;
+            }
+            
+            // Create modal HTML
+            const modalHTML = `
+                <div class="modal" id="recipeModal">
+                    <div class="modal-content">
+                        <span class="close" onclick="closeModal()">&times;</span>
+                        <h2>${recipeName.charAt(0).toUpperCase() + recipeName.slice(1)}</h2>
+                        
+                        <div class="modal-section">
+                            <p><strong>Appliance:</strong> ${recipe.appliance.charAt(0).toUpperCase() + recipe.appliance.slice(1)}</p>
+                        </div>
+                        
+                        <div class="modal-section">
+                            <h3>Ingredients</h3>
+                            <ul class="ingredient-list">
+                                ${recipe.ingredients.map(ing => `<li><strong>${ing.name}</strong> - ${ing.quantity}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        ${Object.keys(recipe.substitutes).length > 0 ? `
+                        <div class="modal-section">
+                            <h3>Substitutes</h3>
+                            ${Object.entries(recipe.substitutes).map(([ingredient, subs]) => 
+                                `<p><strong>${ingredient}:</strong> ${subs.join(', ')}</p>`
+                            ).join('')}
+                        </div>
+                        ` : ''}
+                        
+                        <div class="modal-section">
+                            <h3>Cooking Steps</h3>
+                            <ul class="step-list">
+                                ${recipe.process.map((step, index) => `
+                                    <li>
+                                        <div class="step-number">${index + 1}</div>
+                                        <div>${step.step}</div>
+                                        <div class="step-details">Time: ${step.time} seconds | Flame: ${step.flame}</div>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing modal if any
+            const existingModal = document.getElementById('recipeModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // Add modal to body
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Show modal
+            document.getElementById('recipeModal').style.display = 'block';
+        }
+
+        // Close modal function
+        function closeModal() {
+            const modal = document.getElementById('recipeModal');
+            if (modal) {
+                modal.style.display = 'none';
+                modal.remove();
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('recipeModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Category filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+
+        categoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        categoryBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        const recipeCards = document.querySelectorAll('.recipe-card');
+
+        recipeCards.forEach(card => {
+            if (filter === 'all') {
+                card.style.display = 'block';
+            } else {
+                const categories = card.getAttribute('data-category').split(" ");
+                if (categories.includes(filter)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+    });
+});
+
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const recipeCards = document.querySelectorAll('.recipe-card');
+            
+            recipeCards.forEach(card => {
+                const title = card.querySelector('.recipe-title').textContent.toLowerCase();
+                const description = card.querySelector('.recipe-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Newsletter subscription
+        document.querySelector('.newsletter-btn').addEventListener('click', () => {
+            const email = document.querySelector('.newsletter-input').value;
+            if (email) {
+                alert('Thank you for subscribing to FLAVORIZ!');
+                document.querySelector('.newsletter-input').value = '';
+            } else {
+                alert('Please enter your email address.');
+            }
+        });
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fetch recipes from Flask API
+            fetchRecipes();
+        });
+        function toggleMobileMenu() {
+    const overlay = document.getElementById('mobileNavOverlay');
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const body = document.body;
+    
+    if (overlay.classList.contains('active')) {
+        // Close menu
+        overlay.classList.remove('active');
+        menuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+    } else {
+        // Open menu
+        overlay.classList.add('active');
+        menuBtn.classList.add('active');
+        body.classList.add('menu-open');
+    }
+}
+
+// Close menu when clicking on overlay background
+document.addEventListener('DOMContentLoaded', function() {
+    const overlay = document.getElementById('mobileNavOverlay');
+    
+    overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) {
+            toggleMobileMenu();
+        }
+    });
+    
+    // Close menu on window resize if desktop view
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            const overlay = document.getElementById('mobileNavOverlay');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const body = document.body;
+            
+            overlay.classList.remove('active');
+            menuBtn.classList.remove('active');
+            body.classList.remove('menu-open');
+        }
+    });
+});
+    </script>
+</body>
+</html>

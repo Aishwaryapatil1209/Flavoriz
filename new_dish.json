@@ -1,0 +1,225 @@
+{
+    "Tea": {
+        "appliance": "stove",
+        "filters": {
+            "sweet": true,
+            "veg": true
+        },
+        "ingredients": [
+            {
+                "name": "Water",
+                "quantity": "1 cup"
+            },
+            {
+                "name": "Tea Leaves",
+                "quantity": "1 tsp"
+            },
+            {
+                "name": "Sugar",
+                "quantity": "2 tsp"
+            },
+            {
+                "name": "Milk",
+                "quantity": "1/2 cup"
+            }
+        ],
+        "substitutes": {
+            "Milk": [
+                "Almond Milk",
+                "Soy Milk"
+            ]
+        },
+        "process": [
+            {
+                "step": "Boil water",
+                "time": 60,
+                "flame": "high"
+            },
+            {
+                "step": "Add tea leaves and sugar",
+                "time": 30,
+                "flame": "medium"
+            },
+            {
+                "step": "Add milk and simmer",
+                "time": 120,
+                "flame": "low"
+            }
+        ],
+        "image": "tea.jpg"
+    },
+    "maggi": {
+        "appliance": "stove",
+        "filters": {
+            "spicy": true,
+            "neutral": true,
+            "veg": true
+        },
+        "ingredients": [
+            {
+                "name": "maggi",
+                "quantity": "1 packet"
+            },
+            {
+                "name": "water",
+                "quantity": "2.5 cup"
+            },
+            {
+                "name": "masala",
+                "quantity": "1 sachet"
+            }
+        ],
+        "substitutes": {},
+        "process": [
+            {
+                "step": "add water and wait till boil",
+                "time": 10,
+                "flame": "high"
+            },
+            {
+                "step": "add maggi and sachet of masala",
+                "time": 6,
+                "flame": "high"
+            }
+        ],
+        "image": "maggi.png"
+    },
+    "omlette": {
+        "appliance": "stove",
+        "filters": {
+            "neutral": true,
+            "nonveg": true,
+            "cuisine": "indian"
+        },
+        "ingredients": [
+            {
+                "name": "egg",
+                "quantity": "1"
+            },
+            {
+                "name": "oil",
+                "quantity": "1 teaspoon"
+            }
+        ],
+        "substitutes": {
+            "oil": [
+                "butter"
+            ]
+        },
+        "process": [
+            {
+                "step": "add oil in pan",
+                "time": 3,
+                "flame": "high"
+            },
+            {
+                "step": "add broken egg to pan",
+                "time": 12,
+                "flame": "high"
+            }
+        ],
+        "image": "omlette.jpg"
+    },
+    "cupcake": {
+        "appliance": "oven",
+        "filters": {
+            "sweet": true,
+            "nonveg": true,
+            "cuisine": "Indian"
+        },
+        "ingredients": [
+            {
+                "name": "choclate",
+                "quantity": "1"
+            },
+            {
+                "name": "flour",
+                "quantity": "1"
+            },
+            {
+                "name": "sugar",
+                "quantity": "2"
+            }
+        ],
+        "substitutes": {
+            "sugar": [
+                "jaggery"
+            ]
+        },
+        "process": [
+            {
+                "step": "add flour with chocolate",
+                "time": 10,
+                "flame": "low"
+            },
+            {
+                "step": "add sugar",
+                "time": 2,
+                "flame": "low"
+            }
+        ],
+        "image": "cupcake.jpg"
+    },
+    "hehe": {
+        "appliance": "microwave",
+        "cuisine": "",
+        "filters": [],
+        "ingredients": [
+            {
+                "name": "xascdvf",
+                "quantity": "2"
+            }
+        ],
+        "substitutes": {},
+        "process": [
+            {
+                "step": "sdcvff",
+                "time": "2",
+                "flame": "medium"
+            }
+        ],
+        "image": null
+    },
+    "Poha": {
+        "appliance": "stove",
+        "cuisine": "Indian",
+        "filters": [
+            "veg",
+            "quick"
+        ],
+        "ingredients": [
+            {
+                "name": "Poha (flattened rice) ",
+                "quantity": "1 cup  "
+            },
+            {
+                "name": "Onion (chopped) ",
+                "quantity": "1 small  "
+            },
+            {
+                "name": "Oil ",
+                "quantity": "1 tbsp"
+            }
+        ],
+        "substitutes": {},
+        "process": [
+            {
+                "step": "Wash poha and keep aside",
+                "time": "30",
+                "flame": "off"
+            },
+            {
+                "step": "Heat oil, add onions and saut\u00e9",
+                "time": "60",
+                "flame": "medium"
+            },
+            {
+                "step": "Add poha, salt, stir well",
+                "time": "60",
+                "flame": "low"
+            }
+        ],
+        "image": "poha.jpg",
+        "video": "poha.mp4"
+    }
+}
